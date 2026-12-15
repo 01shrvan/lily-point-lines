@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Lily | Point-Lines</title>
+        <style>
+            :root {
+                color-scheme: dark;
+                --bg: #000;
+                --panel: #0a0a0a;
+                --line: rgba(255, 255, 255, 0.12);
+                --ink: #f5f1ea;
+                --muted: rgba(245, 241, 234, 0.56);
+                --accent: #f3c6d4;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font-family:
+                    ui-sans-serif,
+                    system-ui,
+                    -apple-system,
+                    "Segoe UI",
+                    sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            main {
+                width: min(1480px, 100%);
+                margin: 0 auto;
+                padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 56px) 96px;
+            }
+            header {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 24px;
+                flex-wrap: wrap;
+                padding-bottom: 24px;
+                border-bottom: 1px solid var(--line);
+                margin-bottom: clamp(36px, 6vw, 72px);
+            }
+            .eyebrow {
+                margin: 0 0 12px;
+                font-size: 11px;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: var(--accent);
+            }
+            h1 {
+                margin: 0;
+                font-size: clamp(42px, 7vw, 88px);
+                line-height: 0.95;
+                font-weight: 500;
+                letter-spacing: -0.04em;
+            }
+            header p {
+                max-width: 340px;
+                margin: 0;
+                color: var(--muted);
+                font-size: 14px;
+                line-height: 1.65;
+            }
+            section {
+                display: grid;
+                gap: 18px;
+                margin-bottom: clamp(56px, 8vw, 112px);
+            }
+            .meta {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+            .meta h2 {
+                margin: 0;
+                font-size: clamp(22px, 2.4vw, 32px);
+                font-weight: 500;
+                letter-spacing: -0.02em;
+            }
+            .meta span {
+                color: var(--muted);
+                font-size: 12px;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+            }
+            .frame {
+                position: relative;
+                display: block;
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                overflow: hidden;
+                background: var(--panel);
+                text-decoration: none;
+                color: inherit;
+                isolation: isolate;
+            }
+            .frame iframe {
+                display: block;
+                width: 100%;
+                height: clamp(460px, 86vh, 940px);
+                border: 0;
+                background: #000;
+                pointer-events: none;
+            }
+            .frame::after {
+                content: "Open fullscreen ↗";
+                position: absolute;
+                right: 16px;
+                bottom: 16px;
+                padding: 10px 16px;
+                border-radius: 999px;
+                background: rgba(0, 0, 0, 0.7);
+                border: 1px solid var(--line);
+                backdrop-filter: blur(12px);
+                font-size: 12px;
+                letter-spacing: 0.06em;
+                color: var(--ink);
+                transition:
+                    background 0.25s ease,
+                    color 0.25s ease;
+            }
+            .frame:hover::after,
+            .frame:focus-visible::after {
+                background: var(--ink);
+                color: #000;
+            }
+            .frame:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 4px;
+            }
+            .note {
+                margin: 0;
+                color: var(--muted);
+                font-size: 13px;
+                line-height: 1.6;
+                max-width: 620px;
+            }
+            footer {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+                padding-top: 24px;
+                border-top: 1px solid var(--line);
+                color: var(--muted);
+                font-size: 12px;
+                letter-spacing: 0.04em;
+            }
+            footer a {
+                color: var(--ink);
+                text-decoration: none;
+                border-bottom: 1px solid var(--line);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .frame::after {
+                    transition: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <header>
+                <div>
+                    <p class="eyebrow">Procedural WebGL</p>
+                    <h1>Lily<br />Point-Lines</h1>
+                </div>
+                <p>
+                    Thousands of points and thin lines, drawn live in the
+                    browser. No libraries, no build step.
+                </p>
+            </header>
+
+            <section>
+                <div class="meta">
+                    <h2>Bouquet</h2>
+                    <span>lily.html</span>
+                </div>
+                <a class="frame" href="lily.html" aria-label="Open lily.html fullscreen">
+                    <iframe src="lily.html" title="Lily bouquet preview" loading="lazy"></iframe>
+                </a>
+                <p class="note">
+                    Lilies, anemones, cosmos, sunflower, lavender, plume and
+                    eucalyptus.
+                </p>
+            </section>
+
+            <section>
+                <div class="meta">
+                    <h2>Paper Wrap</h2>
+                    <span>lily2.html</span>
+                </div>
+                <a class="frame" href="lily2.html" aria-label="Open lily2.html fullscreen">
+                    <iframe src="lily2.html" title="Lily paper wrap preview" loading="lazy"></iframe>
+                </a>
+                <p class="note">
+                    A tighter arrangement finished with a vintage paper wrap.
+                </p>
+            </section>
+
+            <footer>
+                <span>Move to rotate | Space to pause</span>
+                <a href="lily.html">Open first scene</a>
+            </footer>
+        </main>
+    </body>
+</html>
